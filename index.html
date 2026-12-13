@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Hello, World!</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #f6f0ff;
+      background: #100d1c;
+    }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 5vw, 4rem);
+      background: radial-gradient(ellipse at 15% 90%, #27214d, transparent 55%),
+                  radial-gradient(ellipse at 92% 5%, #392343, transparent 55%);
+    }
+
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      box-sizing: border-box;
+      width: min(100%, 70rem);
+      min-height: min(35rem, 78svh);
+      display: grid;
+      align-items: center;
+      padding: clamp(1.5rem, 7vw, 6rem);
+      border: 1px solid #bfa9ff45;
+      border-radius: clamp(1.25rem, 3vw, 2.5rem);
+      background: linear-gradient(135deg, #241c3b, #130f23 65%, #27193b);
+      box-shadow: 0 2rem 6rem #07050e80, inset 0 1px #ffffff12;
+    }
+
+    .art {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: -6%;
+      width: clamp(19rem, 52vw, 42rem);
+      aspect-ratio: 1;
+      transform: translateY(-50%);
+      background-image: linear-gradient(#cbb8ff26 1px, transparent 1px),
+                        linear-gradient(90deg, #cbb8ff26 1px, transparent 1px);
+      background-size: 2rem 2rem;
+      mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
+    }
+
+    .planet {
+      position: absolute;
+      inset: 24%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #fab6ef, #8154dc 34%, #332057 64%, #171128 78%);
+      box-shadow: 0 0 5rem #9d64ff66, inset 0 0 1.5rem #cf9cff55;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 35% 12%;
+      border: 1px solid #e5cbffaf;
+      border-radius: 50%;
+      transform: rotate(-32deg);
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -.3rem;
+      width: .625rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff0fc;
+      box-shadow: 0 0 1rem .3rem #e593ff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 12vw, 10rem);
+      font-weight: 750;
+      letter-spacing: -.085em;
+      line-height: .92;
+    }
+
+    h1 span {
+      display: block;
+      color: #e2bcff;
+    }
+
+    @supports (background-clip: text) {
+      h1 span {
+        width: fit-content;
+        padding-right: .09em;
+        background: linear-gradient(100deg, #c7b9ff, #ffc1e8);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+
+    @media (max-width: 40rem) {
+      main {
+        align-items: end;
+        padding-bottom: clamp(2rem, 10vw, 4rem);
+      }
+
+      .art {
+        top: 33%;
+        right: -12%;
+        opacity: .8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="art" aria-hidden="true">
+      <div class="planet"></div>
+      <div class="orbit"></div>
+    </div>
+    <h1>Hello, <span>World!</span></h1>
+  </main>
+</body>
+</html>
